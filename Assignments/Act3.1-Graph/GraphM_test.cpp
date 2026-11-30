@@ -1,44 +1,168 @@
-
 #include <iostream>
-#include "GraphM.h"
+#include <string>
+
 using namespace std;
 
-// Como GraphM es dirigido, para un grafo no dirigido
-// agregamos la arista en ambos sentidos
-void addUndirectedEdge(GraphM &graph, string a, string b, int weight) {
-    graph.addEdge(a, b, weight);
-    graph.addEdge(b, a, weight);
-}
+#include "Graph.h"
+#include "GraphM.h"
+#include "Edge.h"
 
 int main() {
-    GraphM graph;
 
-    // Vertices
-    graph.addVertex("Aeropuerto");
-    graph.addVertex("Valle");
-    graph.addVertex("Centro");
-    graph.addVertex("Tec");
-    graph.addVertex("Cumbres");
-    graph.addVertex("San Pedro");
-    graph.addVertex("Escobedo");
-    graph.addVertex("Fundidora");
+    Graph<string> graph;
+    GraphM<string> graphM;
 
-    // Aristas
-    addUndirectedEdge(graph, "Aeropuerto", "Centro", 32);
-    addUndirectedEdge(graph, "Aeropuerto", "Fundidora", 25);
-    addUndirectedEdge(graph, "Aeropuerto", "Escobedo", 30);
-    addUndirectedEdge(graph, "Valle", "Centro", 17);
-    addUndirectedEdge(graph, "Valle", "Tec", 14);
-    addUndirectedEdge(graph, "Valle", "San Pedro", 6);
-    addUndirectedEdge(graph, "Centro", "Tec", 38);
-    addUndirectedEdge(graph, "Centro", "Fundidora", 10);
-    addUndirectedEdge(graph, "Centro", "Escobedo", 25);
-    addUndirectedEdge(graph, "Centro", "Cumbres", 22);
-    addUndirectedEdge(graph, "Cumbres", "Escobedo", 20);
-    addUndirectedEdge(graph, "Cumbres", "San Pedro", 25);
-    addUndirectedEdge(graph, "Tec", "Fundidora", 15);
+    int opcion;
+    string source;
+    string target;
+    int weight;
 
-    graph.print();
+    do {
+        cout << "\n===== GRAFOS =====" << endl;
+        cout << "1. Agregar vertice" << endl;
+        cout << "2. Agregar arista" << endl;
+        cout << "3. Eliminar vertice" << endl;
+        cout << "4. Eliminar arista" << endl;
+        cout << "5. Imprimir grafos" << endl;
+        cout << "6. BFS" << endl;
+        cout << "7. DFS" << endl;
+        cout << "8. Dijkstra" << endl;
+        cout << "9. Salir" << endl;
+        cout << "Selecciona una opcion: ";
+
+        cin >> opcion;
+
+        switch (opcion) {
+
+            case 1:
+                cout << "Nombre del vertice: ";
+                cin >> source;
+
+                try {
+                    graph.addVertex(source);
+                    graphM.addVertex(source);
+
+                    cout << "Vertice agregado." << endl;
+                }
+                catch (exception &e) {
+                    cout << e.what() << endl;
+                }
+
+                break;
+
+            case 2:
+                cout << "Vertice origen: ";
+                cin >> source;
+
+                cout << "Vertice destino: ";
+                cin >> target;
+
+                cout << "Peso: ";
+                cin >> weight;
+
+                try {
+                    Edge<string> edge(source, target, weight);
+
+                    graph.addEdge(edge);
+                    graphM.addEdge(source, target, weight);
+
+                    cout << "Arista agregada." << endl;
+                }
+                catch (exception &e) {
+                    cout << e.what() << endl;
+                }
+
+                break;
+
+            case 3:
+                cout << "Vertice a eliminar: ";
+                cin >> source;
+
+                try {
+                    graph.removeVertex(source);
+                    graphM.removeVertex(source);
+
+                    cout << "Vertice eliminado." << endl;
+                }
+                catch (exception &e) {
+                    cout << e.what() << endl;
+                }
+
+                break;
+
+            case 4:
+                cout << "Vertice origen: ";
+                cin >> source;
+
+                cout << "Vertice destino: ";
+                cin >> target;
+
+                try {
+                    graph.removeEdge(source, target);
+                    graphM.removeEdge(source, target);
+
+                    cout << "Arista eliminada." << endl;
+                }
+                catch (exception &e) {
+                    cout << e.what() << endl;
+                }
+
+                break;
+
+            case 5:
+                cout << "\nLISTA DE ADYACENCIA:" << endl;
+                graph.print();
+
+                cout << "\nMATRIZ DE ADYACENCIA:" << endl;
+                graphM.print();
+
+                break;
+
+            case 6:
+                cout << "Vertice inicial: ";
+                cin >> source;
+
+                cout << "BFS lista: ";
+                graph.BFS(source);
+
+                cout << "BFS matriz: ";
+                graphM.BFS(source);
+
+                break;
+
+            case 7:
+                cout << "Vertice inicial: ";
+                cin >> source;
+
+                cout << "DFS lista: ";
+                graph.DFS(source);
+
+                cout << "DFS matriz: ";
+                graphM.DFS(source);
+
+                break;
+
+            case 8:
+                cout << "Vertice inicial: ";
+                cin >> source;
+
+                cout << "\nDijkstra lista:" << endl;
+                graph.dijkstra(source);
+
+                cout << "\nDijkstra matriz:" << endl;
+                graphM.dijkstra(source);
+
+                break;
+
+            case 9:
+                cout << "Programa terminado." << endl;
+                break;
+
+            default:
+                cout << "Opcion invalida." << endl;
+        }
+
+    } while (opcion != 9);
 
     return 0;
 }
