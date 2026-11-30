@@ -31,4 +31,4 @@ Se utilizó **Merge Sort** adaptado a una lista doblemente ligada, con una compl
 
 Enlace al video:
 
-[PONER AQUÍ EL LINK DEL VIDEO]
+https://drive.google.com/drive/folders/1webO4W-IdNGvUt6G8VIrv1YYnujyMbX9?usp=sharing 

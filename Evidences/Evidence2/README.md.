@@ -1,0 +1,79 @@
+# Evidence 2 - Estructuras de Datos Lineales
+
+**Nombre:** Regina Mugica Limon  
+**Matrícula:** A00843542  
+**Materia:** Programación de Estructuras de Datos y Algoritmos Fundamentales  
+**Grupo:** TC1031.607  
+
+## Descripción
+
+Este proyecto analiza registros de eventos de red utilizando diferentes estructuras de datos lineales implementadas en C++.
+
+El programa permite cargar archivos de registros, ordenarlos por fecha y hora, realizar búsquedas por día, mostrar los resultados en orden descendente y obtener estadísticas de los eventos registrados.
+
+## Estructuras utilizadas
+
+- **LinkedList:** lista ligada simple utilizada como base para Queue y Stack.
+- **Queue:** se utiliza como buffer para leer y procesar los registros respetando el orden de llegada.
+- **DoublyLinkedList:** almacena los registros y permite recorrerlos y ordenarlos.
+- **Stack:** permite mostrar los resultados de una búsqueda desde el registro más reciente hasta el más antiguo.
+
+## Ordenamiento
+
+Para ordenar los registros por fecha y hora se utilizó **Merge Sort** adaptado a una lista doblemente ligada.
+
+Su complejidad esperada es:
+
+O(n log n)
+
+Durante la ejecución se registran:
+- Tiempo de ejecución
+- Número de comparaciones
+- Profundidad máxima de recursión
+
+## Funciones del programa
+
+El menú principal permite:
+
+1. Ordenar los registros por fecha y hora.
+2. Buscar registros de un día específico.
+3. Mostrar los resultados de la búsqueda en orden descendente.
+4. Mostrar estadísticas de los registros.
+5. Salir del programa.
+
+## Estructura del proyecto
+
+Evidence2/
+- data/ - Archivos de entrada
+- include/ - Clases y estructuras utilizadas
+- src/ - Código principal y pruebas de la Parte A
+- out/ - Archivo generado con los registros ordenados
+- docs/ - Documentación de la evidencia
+- README.md
+
+## Compilación y ejecución
+
+Desde la carpeta Evidence2:
+
+g++ -std=c++20 src/main.cpp -o main
+
+./main
+
+Para ejecutar las pruebas de las estructuras de la Parte A:
+
+g++ -std=c++20 src/ParteA.cpp -o ParteA
+
+./ParteA
+
+## Archivos utilizados
+
+- log607-1.txt
+- log607-2.txt
+
+Ambos archivos contienen 6818 registros válidos.
+
+## Video de demostración
+
+Enlace al video:
+
+[PONER AQUÍ EL LINK DEL VIDEO]

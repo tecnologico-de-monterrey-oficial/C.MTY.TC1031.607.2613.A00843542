@@ -119,4 +119,5 @@ Las sugerencias se probaron antes de incorporarlas al programa para verificar qu
 
 Liga del video de demostración:
 
-**PENDIENTE - AGREGAR LINK DEL VIDEO**
+
+https://drive.google.com/file/d/1VCR4Li9ibcQispgsavHVO3Yon2NecxeA/view?usp=sharing 
