@@ -1,0 +1,7 @@
+Funcion,m,VaciasEnc,ListaMax,BloqueMax
+numero mod m,31,14,4,26
+numero mod m,67,42,2,4
+polinomial base31,31,21,7,28
+polinomial base31,67,42,2,6
+hash Regina,31,10,3,15
+hash Regina,67,49,5,8
